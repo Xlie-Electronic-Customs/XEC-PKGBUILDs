@@ -1,0 +1,43 @@
+# Maintainer: Nazar Kompanets <xlie7669@gmail.com>
+
+pkgbase=linux-firmware-oplus-negroni
+pkgname=linux-firmware-oplus-negroni
+pkgver=20260407
+pkgrel=1
+pkgdesc="Firmware files for Linux"
+url="https://github.com/Xlie-Electronic-Customs/linux-firmware-oplus-negroni"
+license=(LicenseRef-qcom)
+arch=(any)
+makedepends=(
+  git
+  parallel
+  python
+  rdfind
+)
+options=(
+  !debug
+  !strip
+)
+source=("git+$url.git")
+b2sums=('SKIP')
+validpgpkeys=(
+)
+
+_backports=(
+)
+
+_reverts=(
+)
+
+package() {
+  pkgdesc+=" - Firmware for OnePlus 10 Pro"
+  license+=(
+    BSD-3-Clause
+    LicenseRef-qcom
+  )
+
+  make -C ${pkgbase} FIRMWAREDIR="${pkgdir}/usr/lib/firmware" install
+  mv -v ${pkgname}/oplus-negroni/* "${pkgdir}/usr/lib/firmware"
+}
+
+# vim:set sw=2 sts=-1 et:
