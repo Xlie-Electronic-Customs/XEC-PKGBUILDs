@@ -1,0 +1,37 @@
+# Maintainer: Nazar Kompanets <xlie7669@gmail.com>
+
+pkgbase=msm-firmware-loader
+pkgname=msm-firmware-loader
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Utility to load firmware from partitions on Qualcomm devices"
+url="https://github.com/Xlie-Electronic-Customs/msm-firmware-loader"
+license=(LicenseRef-qcom)
+arch=(any)
+depends=(qbootctl)
+options=(
+  !debug
+  !strip
+)
+source=("git+$url.git")
+b2sums=('SKIP')
+validpgpkeys=(
+)
+
+_backports=(
+)
+
+_reverts=(
+)
+
+package() {
+  mkdir -p "${pkgdir}/usr/lib/firmware/msm-firmware-loader"
+  mkdir -p "${pkgdir}/usr/bin/"
+  mkdir -p "${pkgdir}/usr/lib/systemd/system/"
+
+  install -D -m 755 ${pkgname}/*.sh "${pkgdir}/usr/bin/"
+  install -D -m 644 ${pkgname}/msm-firmware-loader.service "${pkgdir}/usr/lib/systemd/system/msm-firmware-loader.service"
+  install -D -m 644 ${pkgname}/msm-firmware-loader-unpack.service "${pkgdir}/usr/lib/systemd/system/msm-firmware-loader-unpack.service"
+}
+
+# vim:set sw=2 sts=-1 et:
