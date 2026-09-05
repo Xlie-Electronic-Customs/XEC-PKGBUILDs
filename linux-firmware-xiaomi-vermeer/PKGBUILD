@@ -2,7 +2,7 @@
 
 pkgbase=linux-firmware-xiaomi-vermeer
 pkgname=linux-firmware-xiaomi-vermeer
-pkgver=20260407
+pkgver=20260905
 pkgrel=1
 pkgdesc="Firmware files for Linux"
 url="https://github.com/Xlie-Electronic-Customs/linux-firmware-xiaomi-vermeer"
@@ -30,7 +30,7 @@ _reverts=(
 )
 
 package() {
-  pkgdesc+=" - Firmware for Poco F6 Pro"
+  pkgdesc+=" - Firmware for Xiaomi Poco F6 Pro"
   license+=(
     BSD-3-Clause
     LicenseRef-qcom
