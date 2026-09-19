@@ -2,7 +2,7 @@
 
 pkgbase=linux-firmware-oplus-infiniti
 pkgname=linux-firmware-oplus-infiniti
-pkgver=20260808
+pkgver=20260919
 pkgrel=1
 pkgdesc="Firmware files for Linux"
 url="https://github.com/Xlie-Electronic-Customs/linux-firmware-oplus-infiniti"
