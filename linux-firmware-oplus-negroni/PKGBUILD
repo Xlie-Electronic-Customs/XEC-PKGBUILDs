@@ -2,7 +2,7 @@
 
 pkgbase=linux-firmware-oplus-negroni
 pkgname=linux-firmware-oplus-negroni
-pkgver=20260407
+pkgver=20261007
 pkgrel=1
 pkgdesc="Firmware files for Linux"
 url="https://github.com/Xlie-Electronic-Customs/linux-firmware-oplus-negroni"
