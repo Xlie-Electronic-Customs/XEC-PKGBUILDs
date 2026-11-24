@@ -1,0 +1,34 @@
+pkgname="hexagonrpc-xlie"
+pkgdesc="Qualcomm Remote Hexagon Proc Daemon Service Implementation"
+pkgver=0.4.1
+pkgrel=1
+arch=(aarch64)
+url="https://github.com/ZXlieC/hexagonrpc/tree/apps_std_fwrite"
+license=("GPL 3")
+depends=(msm-firmware-loader)  
+groups=() 
+makedepends=()
+_srcname="hexagonrpc"
+source=(
+        "git+https://github.com/ZXlieC/hexagonrpc.git#branch=apps_std_fwrite"
+        )
+
+sha256sums=(
+        'SKIP'
+)
+
+build() {
+        cd "$_srcname"
+
+        meson setup build --prefix=/usr
+        ninja -C build
+
+}
+
+package() {
+        cd "$_srcname"
+
+        DESTDIR="$pkgdir" ninja -C build install install
+}
+
+
