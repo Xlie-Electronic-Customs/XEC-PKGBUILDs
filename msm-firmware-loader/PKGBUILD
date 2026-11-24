@@ -2,7 +2,7 @@
 
 pkgbase=msm-firmware-loader
 pkgname=msm-firmware-loader
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Utility to load firmware from partitions on Qualcomm devices"
 url="https://github.com/Xlie-Electronic-Customs/msm-firmware-loader"
