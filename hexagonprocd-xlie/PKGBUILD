@@ -5,7 +5,7 @@ pkgrel=1
 arch=(aarch64)
 url="https://github.com/ZXlieC/hexagonrpc/tree/apps_std_fwrite"
 license=("GPL 3")
-depends=(msm-firmware-loader)  
+depends=(msm-firmware-loader iio-sensor-proxy)  
 groups=() 
 makedepends=()
 _srcname="hexagonrpc"
@@ -31,4 +31,11 @@ package() {
         DESTDIR="$pkgdir" ninja -C build install install
 }
 
+# to get work accelerometer
+post_install() {
+    sed -i \
+        '/SUBSYSTEM=="misc", KERNEL=="fastrpc-\(adsp\|sdsp\)\*", ENV{IIO_SENSOR_PROXY_TYPE}+=/ s/+="\(.*\)"/+="ssc-accel \1"/' \
+        /usr/lib/udev/rules.d/80-iio-sensor-proxy.rules
 
+    udevadm control --reload-rules
+}
