@@ -1,0 +1,24 @@
+pkgname=sensors-oplus-negroni
+pkgver=1.0
+pkgrel=1
+pkgdesc="Qualcomm sensor configuration and udev rules for OnePlus devices"
+arch=('aarch64')
+url="https://github.com/Xlie-Electronic-Customs/sensors-oplus-negroni"
+options=('!strip')
+license=('GPL-3.0-only')
+makedepends=('git')
+
+source=("git+https://github.com/Xlie-Electronic-Customs/sensors-oplus-negroni.git")
+
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    install -d "$pkgdir/usr/share"
+    cp -a qcom "$pkgdir/usr/share/qcom"
+
+    install -Dm644 \
+        61-cros-ec-accel.rules \
+        "$pkgdir/etc/udev/rules.d/61-cros-ec-accel.rules"
+}
