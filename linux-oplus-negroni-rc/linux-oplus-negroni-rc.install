@@ -1,0 +1,33 @@
+flash_kernel() {
+
+  if command -v qbootctl > /dev/null; then
+    ab_slot_suffix=$(qbootctl -a | grep -o 'Active slot: ..' | cut -d ":" -f2 | xargs) || :
+  else
+    ab_slot_suffix=$(grep -o 'androidboot\.slot_suffix=..' /proc/cmdline |  cut -d "=" -f2) || :
+  fi
+
+  
+  boot_device="$(readlink -f /dev/disk/by-partlabel/boot${ab_slot_suffix})"
+  vendor_boot_device="$(readlink -f /dev/disk/by-partlabel/vendor_boot${ab_slot_suffix})"
+
+  echo "A new kernel version needs to be flashed onto ${boot_device} and DTB onto ${vendor_boot_device}."
+  echo "Do you want to do this now? [y|N]"
+  read -r shouldwe
+  if [[ $shouldwe =~ ^([yY][eE][sS]|[yY])$ ]]; then
+    dd if=/boot/boot.img of=${boot_device}
+    dd if=/boot/vendor_boot.img of=${vendor_boot_device}
+    sync
+  else
+    echo "You can do this later by running:"
+    echo "# dd if=/boot/boot.img of=${boot_device}"
+    echo "# dd if=/boot/vendor_boot.img of=${vendor_boot_device}"
+  fi
+}
+
+post_install () {
+  flash_kernel
+}
+
+post_upgrade() {
+  flash_kernel
+}
