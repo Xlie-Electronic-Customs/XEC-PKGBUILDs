@@ -5,7 +5,7 @@
 buildarch=8
 
 _rcver=7.4
-_rcrel=4
+_rcrel=6
 
 pkgbase=linux-oplus-negroni-rc
 _srcname=linux-${_rcver}-rc${_rcrel}
@@ -17,7 +17,7 @@ _tag="${_rcver}-rc${_rcrel}"
 arch=('aarch64')
 url="https://github.com/Xlie-Electronic-Customs/linux"
 license=('GPL-2.0-only')
-makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'git' 'android-tools' 'dtc' 'python' 'mkinitcpio')
+makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'git' 'android-tools' 'dtc' 'python' 'mkinitcpio' 'clang' 'llvm' 'lld' 'clang-libs' 'rust' 'rust-src' 'rust-bindgen' 'rustfmt')
 options=('!strip')
 source=("${_tag}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
         'config'
@@ -63,6 +63,7 @@ prepare() {
   scripts/config --module CONFIG_BRIDGE_EBT_BROUTE
   scripts/config --module CONFIG_BRIDGE_EBT_T_FILTER
   scripts/config --module CONFIG_BRIDGE_EBT_T_NAT
+  make ${MAKEFLAGS} rustavailable
 }
 
 build() {
