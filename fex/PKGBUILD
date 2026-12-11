@@ -1,0 +1,64 @@
+# Maintainer: Bart De Vries <bart at mogwai dot be>
+# Contributor: Dan Johansen <strit@manjaro.org>
+
+pkgname=fex
+pkgver=2612.1
+pkgrel=1
+pkgdesc='A fast usermode x86 and x86-64 emulator for Arm64 Linux'
+arch=('aarch64')
+url='https://github.com/FEX-Emu/FEX'
+license=('MIT')
+install="fex.install"
+makedepends=(
+    'git'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'clang'
+    'lld'
+    'llvm'
+    'openssl'
+    'nasm'
+    'python'
+    'python-setuptools'
+    'qt6-declarative'
+)
+conflicts=('box64')
+depends=('glibc' 'gcc-libs' 'openssl' 'ccache' 'clang-libs' 'squashfs-tools' 'squashfuse' 'erofs-utils' 'erofsfuse')
+options=('!strip')
+tagname=FEX
+source=("FEX::git+https://github.com/FEX-Emu/FEX.git#tag=FEX-${pkgver}"
+        "fex.install")
+sha256sums=('SKIP'
+            '7e94518dbd11121f150a51b64f4c0ec11f844a83f7b15205d28c1de63de699f2')
+prepare() {
+    cd "${srcdir}/FEX"
+
+    # Download and initialize all Git submodules
+    git submodule update --init --recursive
+}
+
+export CFLAGS="${CFLAGS} -march=armv8-a+crc"
+export CXXFLAGS="${CXXFLAGS} -march=armv8-a+crc"
+
+build() {
+    cd "${srcdir}/FEX"
+    mkdir Build
+    cd Build
+    CC=clang CXX=clang++ cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DUSE_LINKER=lld -DENABLE_LTO=True -DBUILD_TESTING=False -DENABLE_ASSERTIONS=False -G Ninja ..
+    ninja
+
+}
+
+package() {
+    cd "${srcdir}/FEX/"
+
+
+    DESTDIR="${pkgdir}" ninja -C Build install
+
+    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${tagname}/"
+
+    # Install documentation
+    install -d "${pkgdir}/usr/share/doc/${tagname}/"
+    cp -R docs/* "${pkgdir}/usr/share/doc/${tagname}/"
+}
